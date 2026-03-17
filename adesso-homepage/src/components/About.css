@@ -1,0 +1,114 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about__desc {
+  font-size: 16px;
+  color: #6b7280;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.about__offices {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 32px 0;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.about__office {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about__office-dot {
+  width: 10px;
+  height: 10px;
+  background: #e2001a;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.about__office-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid rgba(226, 0, 26, 0.3);
+  border-radius: 50%;
+}
+
+.about__office-city {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.about__office-addr {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.about__actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Values */
+.about__values {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.value-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 22px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.value-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-color: rgba(226, 0, 26, 0.2);
+}
+
+.value-card__icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.value-card__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 5px;
+}
+
+.value-card__desc {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
