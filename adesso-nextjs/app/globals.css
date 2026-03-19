@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-yellow {
+    @apply bg-[#F5C300] text-[#002B5C] text-xs font-bold px-4 py-2 uppercase tracking-wider hover:bg-yellow-400 transition-colors inline-flex items-center gap-1;
+  }
+  .section-circle {
+    @apply bg-[#002B5C] rounded-full flex items-center justify-center text-white;
+  }
+}
