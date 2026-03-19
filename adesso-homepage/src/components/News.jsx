@@ -1,67 +1,125 @@
 import './News.css'
 
-const news = [
+const featuredItems = [
   {
-    date: 'March 2024',
-    category: 'Company',
-    title: 'WebScience officially becomes adesso.it: a new chapter in the Italian market',
-    desc: 'The completion of the integration process marks the adoption of the adesso brand, signaling the Italian debut of one of Europe\'s leading IT service providers.',
-    link: '#',
+    tag: 'PR',
+    tagColor: 'tag--pr',
+    date: '05/03/2026',
+    title: 'COSTRUIRE IL FUTURO DIGITALE DELL\'EUROPA',
+    image: 'img--pr',
+    sponsor: true,
   },
   {
-    date: 'February 2024',
-    category: 'Partnership',
-    title: 'Inter and adesso.it: shared values between two organizations',
-    desc: 'adesso.it and FC Internazionale Milano announce a communication partnership built on shared values of innovation, teamwork and excellence.',
-    link: '#',
+    tag: 'EVENTI',
+    tagColor: 'tag--eventi',
+    date: '03/03/2026',
+    title: 'CIO LEADERS SUMMIT 2026',
+    image: 'img--event1',
+    sponsor: false,
   },
   {
-    date: 'January 2024',
-    category: 'Group News',
-    title: 'adesso Group reaches 10,000 employees worldwide',
-    desc: 'A major milestone for the adesso Group, now exceeding 10,000 professionals across 15 countries, confirming its position as a leading European IT service provider.',
-    link: '#',
-  },
-  {
-    date: 'December 2023',
-    category: 'Financial',
-    title: 'adesso Group reports record revenue of €1.14B in FY2023',
-    desc: 'The adesso Group increases sales by 26 per cent to a record EUR 1.14 billion in financial year 2023, with further growth expected for 2024.',
-    link: '#',
+    tag: 'EVENTI',
+    tagColor: 'tag--eventi',
+    date: '03/03/2026',
+    title: 'BAMÜTRÖ 2026',
+    image: 'img--event2',
+    sponsor: false,
   },
 ]
 
-export default function News() {
+const secondRowItems = [
+  {
+    tag: 'CAREER STORY',
+    tagColor: 'tag--career',
+    date: '24/02/2026',
+    title: 'CAREER STORY – ALESSANDRO ZITO, PROJECT LEADER',
+    image: 'img--career',
+  },
+  {
+    tag: 'APPROFONDIMENTI',
+    tagColor: 'tag--approfondimenti',
+    date: '18/02/2026',
+    title: 'AI E SVILUPPO SOFTWARE: LO SPECCHIO DELLA MATURITÀ ORGANIZZATIVA',
+    image: 'img--approfondimenti',
+  },
+  {
+    tag: 'NEWS',
+    tagColor: 'tag--news',
+    date: '05/02/2026',
+    title: 'ADESSO.IT È SOCIO SOSTENITORE DI AUSED PER IL 2026',
+    image: 'img--news',
+  },
+  {
+    tag: 'WHITEPAPER',
+    tagColor: 'tag--whitepaper',
+    date: '02/12/2025',
+    title: 'WHITEPAPER MODERNIZZAZIONE APPLICATIVA',
+    desc: 'Un\'analisi per modernizzare sistemi',
+    image: 'img--whitepaper',
+  },
+]
+
+export default function SuCosaLavoriamo() {
   return (
-    <section className="section" id="news">
-      <div className="container">
-        <div className="news__header">
-          <div>
-            <p className="section-label">Updates</p>
-            <h2 className="section-title">Latest news</h2>
+    <section className="su-cosa-lavoriamo" id="su-cosa-lavoriamo">
+      <div className="su-cosa-lavoriamo__inner">
+        {/* Left label */}
+        <div className="su-cosa-lavoriamo__left">
+          <div className="su-cosa-lavoriamo__circle">
+            <p className="su-cosa-lavoriamo__eyebrow">SU COSA</p>
+            <h2 className="su-cosa-lavoriamo__heading">LAVORIAMO</h2>
           </div>
-          <a href="#" className="btn btn--outline-red">
-            All news
-          </a>
+          <p className="su-cosa-lavoriamo__desc">
+            Le storie di successo dei nostri clienti, l'evoluzione dei nostri servizi, le novità aziendali
+          </p>
         </div>
 
-        <div className="news__grid">
-          {news.map((n) => (
-            <a href={n.link} className="news-card" key={n.title}>
-              <div className="news-card__meta">
-                <span className="news-card__category">{n.category}</span>
-                <span className="news-card__date">{n.date}</span>
+        {/* Right content */}
+        <div className="su-cosa-lavoriamo__content">
+          {/* Row 1 - featured cards with images */}
+          <div className="news-row news-row--featured">
+            {featuredItems.map((item) => (
+              <div className="news-card-featured" key={item.title}>
+                <div className={`news-card-featured__img ${item.image}`}>
+                  {item.sponsor && (
+                    <span className="news-card-featured__sponsor">SPONSOR</span>
+                  )}
+                  <span className={`news-card-featured__tag ${item.tagColor}`}>{item.tag}</span>
+                </div>
+                <div className="news-card-featured__body">
+                  <h3 className="news-card-featured__title">{item.title}</h3>
+                  <div className="news-card-featured__footer">
+                    <span className="news-card__date">{item.date}</span>
+                    <a href="#" className="news-card__scopri">SCOPRI</a>
+                  </div>
+                </div>
               </div>
-              <h3 className="news-card__title">{n.title}</h3>
-              <p className="news-card__desc">{n.desc}</p>
-              <span className="news-card__cta">
-                Read more
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M2 7h10M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-            </a>
-          ))}
+            ))}
+          </div>
+
+          {/* Row 2 - smaller content cards */}
+          <div className="news-row news-row--secondary">
+            {secondRowItems.map((item) => (
+              <div className="news-card-secondary" key={item.title}>
+                <div className={`news-card-secondary__img ${item.image}`}>
+                  <span className={`news-card-featured__tag ${item.tagColor}`}>{item.tag}</span>
+                </div>
+                <div className="news-card-secondary__body">
+                  <h3 className="news-card-secondary__title">{item.title}</h3>
+                  {item.desc && <p className="news-card-secondary__desc">{item.desc}</p>}
+                  <div className="news-card-featured__footer">
+                    <span className="news-card__date">{item.date}</span>
+                    <a href="#" className="news-card__scopri">SCOPRI</a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Vedi tutti button */}
+          <div className="su-cosa-lavoriamo__vedi-tutti">
+            <a href="#" className="btn-vedi-tutti">VEDI TUTTI »</a>
+          </div>
         </div>
       </div>
     </section>

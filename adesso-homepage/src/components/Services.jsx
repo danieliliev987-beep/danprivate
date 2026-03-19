@@ -3,102 +3,78 @@ import './Services.css'
 const services = [
   {
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#fef2f2"/>
-        <path d="M12 28l4-8 4 4 4-10 4 14" stroke="#e2001a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" fill="#e8eef8" stroke="none"/>
+        <path d="M16 32l4-8 4 4 4-8 4 8" stroke="#1a3a6b" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="24" cy="18" r="4" stroke="#1a3a6b" strokeWidth="1.8"/>
+        <path d="M30 12l3 3-3 3" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    tag: 'Development',
-    title: 'Custom Application Development',
-    desc: 'We build applications with state-of-the-art technologies through an agile approach to innovate in a concrete and measurable way, focusing on value generation and quality design.',
-    points: ['Microservices & API design', 'Front-end & Back-end development', 'Agile & DevOps practices', 'Quality assurance & testing'],
-    link: '#services',
+    title: 'SVILUPPO SOFTWARE AGILE',
+    desc: 'Realizziamo applicazioni con tecnologie allo stato dell\'arte grazie a un approccio agile, per innovare in modo concreto e misurabile',
   },
   {
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#fef2f2"/>
-        <path d="M10 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#e2001a" strokeWidth="2.2" strokeLinecap="round"/>
-        <path d="M20 16v-4M16 14l4-4 4 4" stroke="#e2001a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="20" cy="26" r="3" fill="#e2001a" opacity="0.3"/>
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" fill="#e8eef8" stroke="none"/>
+        <rect x="14" y="14" width="20" height="14" rx="3" stroke="#1a3a6b" strokeWidth="1.8"/>
+        <path d="M18 28v4M30 28v4M15 32h18" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round"/>
+        <path d="M19 21h10M19 24h6" stroke="#1a3a6b" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
-    tag: 'Cloud',
-    title: 'Cloud Native & Application Modernization',
-    desc: 'We restructure application architecture towards cloud native to achieve more usable, scalable and maintainable applications, minimising risk throughout the migration journey.',
-    points: ['Cloud architecture design', 'Legacy modernization', 'Kubernetes & container-based apps', 'Multi-cloud & hybrid strategies'],
-    link: '#services',
+    title: 'MODERNIZZAZIONE APPLICAZIONI',
+    desc: 'Ristrutturiamo l\'architettura applicativa verso paradigmi cloud native, per ottenere applicazioni più usabili, evolvibili e scalabili',
   },
   {
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#fef2f2"/>
-        <circle cx="20" cy="16" r="5" stroke="#e2001a" strokeWidth="2.2"/>
-        <path d="M12 32c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#e2001a" strokeWidth="2.2" strokeLinecap="round"/>
-        <path d="M28 12l2 2-2 2" stroke="#e2001a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" fill="#e8eef8" stroke="none"/>
+        <circle cx="24" cy="20" r="5" stroke="#1a3a6b" strokeWidth="1.8"/>
+        <path d="M14 34c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round"/>
+        <path d="M32 16l2.5 2.5L32 21" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M34.5 18.5H38" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round"/>
       </svg>
     ),
-    tag: 'Artificial Intelligence',
-    title: 'Enterprise Agentic Applications',
-    desc: 'We build enterprise agentic applications integrated into your data architecture, applications and processes, with an agile and secure approach to harness the power of AI.',
-    points: ['AI agents & automation', 'LLM integration & fine-tuning', 'Data architecture design', 'Responsible & secure AI'],
-    link: '#services',
+    title: 'SCALING AI',
+    desc: 'Costruiamo applicazioni agentiche Enterprise, integrate nell\'architettura di dati, applicazioni e processi dell\'azienda, con un approccio agile e sicuro',
   },
   {
     icon: (
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-        <rect width="40" height="40" rx="10" fill="#fef2f2"/>
-        <rect x="10" y="14" width="20" height="14" rx="3" stroke="#e2001a" strokeWidth="2.2"/>
-        <path d="M15 14v-3a5 5 0 0110 0v3" stroke="#e2001a" strokeWidth="2.2" strokeLinecap="round"/>
-        <circle cx="20" cy="21" r="2" fill="#e2001a"/>
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="20" fill="#e8eef8" stroke="none"/>
+        <rect x="13" y="16" width="22" height="16" rx="2" stroke="#1a3a6b" strokeWidth="1.8"/>
+        <path d="M18 22l3 3-3 3" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M24 28h6" stroke="#1a3a6b" strokeWidth="1.8" strokeLinecap="round"/>
       </svg>
     ),
-    tag: 'Consulting',
-    title: 'Digital Consulting & Strategy',
-    desc: 'We implement and facilitate the adoption of digital solutions to streamline collaborative business processes, increase productivity and address complex innovation challenges.',
-    points: ['Digital transformation roadmap', 'Technology assessment', 'Agile coaching & OKR', 'Change management'],
-    link: '#services',
+    title: 'APPLICAZIONI LOW CODE',
+    desc: 'Realizziamo e facilitiamo l\'adozione di applicazioni per agilizzare i processi collaborativi aziendali e aumentare la produttività',
   },
 ]
 
-export default function Services() {
+export default function CosaFacciamo() {
   return (
-    <section className="section" id="services">
-      <div className="container">
-        <div className="services__header">
-          <div>
-            <p className="section-label">What we do</p>
-            <h2 className="section-title">Our services</h2>
+    <section className="cosa-facciamo" id="cosa-facciamo">
+      <div className="cosa-facciamo__inner">
+        {/* Left label */}
+        <div className="cosa-facciamo__left">
+          <div className="cosa-facciamo__circle">
+            <p className="cosa-facciamo__eyebrow">COSA</p>
+            <h2 className="cosa-facciamo__heading">FACCIAMO</h2>
           </div>
-          <p className="section-desc">
-            We optimise the core business processes of companies by providing
-            consulting services and developing individual software and industry solutions.
+          <p className="cosa-facciamo__desc">
+            Progettiamo, realizziamo e facilitiamo l'adozione di soluzioni digitali avendo come obiettivo comune la generazione di valore.
           </p>
         </div>
 
-        <div className="services__grid">
+        {/* Right service tiles */}
+        <div className="cosa-facciamo__grid">
           {services.map((s) => (
-            <div className="service-card" key={s.title}>
-              <div className="service-card__icon">{s.icon}</div>
-              <span className="service-card__tag">{s.tag}</span>
-              <h3 className="service-card__title">{s.title}</h3>
-              <p className="service-card__desc">{s.desc}</p>
-              <ul className="service-card__points">
-                {s.points.map((p) => (
-                  <li key={p}>
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M2 7l3.5 3.5L12 3" stroke="#e2001a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <a href={s.link} className="service-card__link btn btn--ghost">
-                Learn more
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </a>
+            <div className="service-tile" key={s.title}>
+              <div className="service-tile__icon">{s.icon}</div>
+              <h3 className="service-tile__title">{s.title}</h3>
+              <p className="service-tile__desc">{s.desc}</p>
+              <a href="#" className="service-tile__btn">SCOPRI »</a>
             </div>
           ))}
         </div>

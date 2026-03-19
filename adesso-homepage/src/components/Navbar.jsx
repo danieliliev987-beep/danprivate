@@ -1,139 +1,87 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import './Navbar.css'
 
-const navItems = [
-  {
-    label: 'Services',
-    submenu: [
-      { label: 'Custom Application Development', href: '#services' },
-      { label: 'Cloud Native & Application Modernization', href: '#services' },
-      { label: 'Enterprise Agentic Applications', href: '#services' },
-      { label: 'Digital Consulting', href: '#services' },
-    ],
-  },
-  {
-    label: 'Industries',
-    submenu: [
-      { label: 'Banking & Financial Services', href: '#industries' },
-      { label: 'Insurance', href: '#industries' },
-      { label: 'Retail & Consumer Goods', href: '#industries' },
-      { label: 'Public Administration', href: '#industries' },
-      { label: 'Manufacturing', href: '#industries' },
-      { label: 'Utilities & Energy', href: '#industries' },
-    ],
-  },
-  { label: 'Case Studies', href: '#casestudies' },
-  { label: 'Company', href: '#company' },
-  { label: 'Work with us', href: '#careers' },
-]
-
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const [lang, setLang] = useState('it')
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState(null)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="navbar__inner container">
+    <header className="navbar">
+      <div className="navbar__inner">
         {/* Logo */}
-        <a href="#" className="navbar__logo">
-          <svg width="120" height="32" viewBox="0 0 120 32" fill="none">
+        <a href="#" className="navbar__logo" aria-label="adesso.it home">
+          <svg width="110" height="30" viewBox="0 0 110 30" fill="none">
             <text x="0" y="24" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="26" fill="#e2001a">adesso</text>
-            <text x="82" y="24" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="14" fill="#1a1a2e">.it</text>
+            <text x="82" y="24" fontFamily="Inter, sans-serif" fontWeight="600" fontSize="14" fill="#1a1a2e">.it</text>
           </svg>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="navbar__nav">
-          {navItems.map((item) =>
-            item.submenu ? (
-              <div
-                key={item.label}
-                className="navbar__item navbar__item--dropdown"
-                onMouseEnter={() => setActiveDropdown(item.label)}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <span className="navbar__link">
-                  {item.label}
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                    <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                  </svg>
-                </span>
-                {activeDropdown === item.label && (
-                  <div className="navbar__dropdown">
-                    {item.submenu.map((sub) => (
-                      <a key={sub.label} href={sub.href} className="navbar__dropdown-item">
-                        {sub.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <a key={item.label} href={item.href} className="navbar__link navbar__item">
-                {item.label}
-              </a>
-            )
-          )}
+        {/* Search */}
+        <div className="navbar__search">
+          <input type="text" placeholder="Cerca" aria-label="Cerca" />
+          <button className="navbar__search-btn" aria-label="Cerca">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10.5 10.5L14 14" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
+              <circle cx="6.5" cy="6.5" r="4.5" stroke="white" strokeWidth="1.8"/>
+            </svg>
+          </button>
+        </div>
+
+        {/* Desktop nav */}
+        <nav className="navbar__nav" aria-label="Navigazione principale">
+          <a href="#chi-siamo" className="navbar__nav-item">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="7" r="3.5" stroke="currentColor" strokeWidth="1.5"/>
+              <path d="M3 17c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            <span>Chi siamo</span>
+          </a>
+          <a href="#careers" className="navbar__nav-item">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="7" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.5"/>
+              <path d="M7 7V5a3 3 0 016 0v2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            <span>Lavora con noi</span>
+          </a>
+          <a href="#su-cosa-lavoriamo" className="navbar__nav-item">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M10 2a5 5 0 015 5c0 2.5-1.5 4.5-3.5 5.3V14h-3v-1.7C6.5 11.5 5 9.5 5 7a5 5 0 015-5z" stroke="currentColor" strokeWidth="1.5"/>
+              <path d="M8 16h4M9 18h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            <span>Su cosa lavoriamo</span>
+          </a>
         </nav>
 
-        {/* Actions */}
-        <div className="navbar__actions">
-          <a href="#contact" className="btn btn--primary navbar__cta">
-            Contact us
-          </a>
+        {/* Language + mobile burger */}
+        <div className="navbar__right">
+          <div className="navbar__lang">
+            <button
+              className={`navbar__lang-btn${lang === 'it' ? ' active' : ''}`}
+              onClick={() => setLang('it')}
+            >it</button>
+            <span className="navbar__lang-sep">|</span>
+            <button
+              className={`navbar__lang-btn${lang === 'en' ? ' active' : ''}`}
+              onClick={() => setLang('en')}
+            >en</button>
+          </div>
           <button
             className="navbar__burger"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label="Menu"
           >
-            <span />
-            <span />
-            <span />
+            <span /><span /><span />
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="navbar__mobile">
-          <div className="container">
-            {navItems.map((item) => (
-              <div key={item.label}>
-                <a
-                  href={item.href || '#'}
-                  className="navbar__mobile-link"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </a>
-                {item.submenu && (
-                  <div className="navbar__mobile-sub">
-                    {item.submenu.map((sub) => (
-                      <a
-                        key={sub.label}
-                        href={sub.href}
-                        className="navbar__mobile-sublink"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        {sub.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            <a href="#contact" className="btn btn--primary" style={{ marginTop: 16 }}>
-              Contact us
-            </a>
-          </div>
-        </div>
+        <nav className="navbar__mobile" aria-label="Menu mobile">
+          <a href="#chi-siamo" onClick={() => setMobileOpen(false)}>Chi siamo</a>
+          <a href="#careers" onClick={() => setMobileOpen(false)}>Lavora con noi</a>
+          <a href="#su-cosa-lavoriamo" onClick={() => setMobileOpen(false)}>Su cosa lavoriamo</a>
+        </nav>
       )}
     </header>
   )

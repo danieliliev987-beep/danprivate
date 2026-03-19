@@ -1,97 +1,46 @@
 import './About.css'
 
-const values = [
-  {
-    icon: '🎯',
-    title: 'Value Generation',
-    desc: 'Every project is measured by the concrete value it creates for the business.',
-  },
-  {
-    icon: '🔍',
-    title: 'Quality & Transparency',
-    desc: 'We maintain honest, open communication and deliver with precision.',
-  },
-  {
-    icon: '⚡',
-    title: 'Agile Approach',
-    desc: 'OKR methodology and agile practices keep teams aligned and adaptive.',
-  },
-  {
-    icon: '🤝',
-    title: 'Long-term Partnership',
-    desc: 'We build trusting relationships that last beyond the project delivery.',
-  },
-]
-
-export default function About() {
+export default function ChiSiamo() {
   return (
-    <section className="about section--gray section" id="company">
-      <div className="container">
-        <div className="about__grid">
-          {/* Left content */}
-          <div className="about__content">
-            <p className="section-label">Who we are</p>
-            <h2 className="section-title">
-              The Agile Digital Factory<br />
-              for Italian enterprises
-            </h2>
-            <p className="about__desc">
-              adesso.it was born from the integration of WebScience into the adesso Group
-              in January 2024. WebScience was founded in 2000 as a spin-off of the EBLab
-              Research Centre at Politecnico di Milano Innovation, based on the experience
-              of Politecnico di Milano professors and professionals.
-            </p>
-            <p className="about__desc">
-              Today, adesso.it aims to become the leading Agile Digital Factory in Italy,
-              providing cutting-edge software solutions that create immediate value for
-              large companies facing complex digital challenges.
-            </p>
-
-            <div className="about__offices">
-              <div className="about__office">
-                <div className="about__office-dot" />
-                <div>
-                  <div className="about__office-city">Milan</div>
-                  <div className="about__office-addr">Headquarters</div>
-                </div>
-              </div>
-              <div className="about__office">
-                <div className="about__office-dot" />
-                <div>
-                  <div className="about__office-city">Lecce</div>
-                  <div className="about__office-addr">Development Hub</div>
-                </div>
-              </div>
-              <div className="about__office">
-                <div className="about__office-dot" />
-                <div>
-                  <div className="about__office-city">Sofia</div>
-                  <div className="about__office-addr">Engineering Office</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="about__actions">
-              <a href="#" className="btn btn--primary">
-                Discover our story
-              </a>
-              <a href="#careers" className="btn btn--outline-red">
-                Join the team
-              </a>
-            </div>
+    <section className="chi-siamo" id="chi-siamo">
+      <div className="chi-siamo__inner">
+        {/* Left dark panel */}
+        <div className="chi-siamo__left">
+          <div className="chi-siamo__circle">
+            <p className="chi-siamo__eyebrow">CHI</p>
+            <h2 className="chi-siamo__heading">SIAMO</h2>
           </div>
+          <p className="chi-siamo__desc">
+            adesso.it siamo il partner ideale per affrontare le sfide più innovative della trasformazione digitale.
+          </p>
+        </div>
 
-          {/* Right values */}
-          <div className="about__values">
-            {values.map((v) => (
-              <div className="value-card" key={v.title}>
-                <span className="value-card__icon">{v.icon}</span>
-                <div>
-                  <h4 className="value-card__title">{v.title}</h4>
-                  <p className="value-card__desc">{v.desc}</p>
-                </div>
+        {/* Right image area */}
+        <div className="chi-siamo__right">
+          {/* Placeholder image - blue-toned office/meeting scene */}
+          <div className="chi-siamo__image" aria-label="Ufficio adesso.it">
+            <div className="chi-siamo__image-placeholder">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" opacity="0.3">
+                <rect x="10" y="30" width="60" height="35" rx="4" stroke="white" strokeWidth="2"/>
+                <circle cx="25" cy="20" r="8" stroke="white" strokeWidth="2"/>
+                <circle cx="40" cy="18" r="8" stroke="white" strokeWidth="2"/>
+                <circle cx="55" cy="20" r="8" stroke="white" strokeWidth="2"/>
+                <path d="M10 50h60" stroke="white" strokeWidth="1" strokeDasharray="4 3"/>
+              </svg>
+              <span>Digital Factory Milano</span>
+            </div>
+
+            {/* Great Place to Work badge */}
+            <div className="chi-siamo__badge">
+              <div className="chi-siamo__badge-top">
+                <span className="chi-siamo__badge-great">Great</span>
+                <span className="chi-siamo__badge-place">Place</span>
+                <span className="chi-siamo__badge-to">to</span>
               </div>
-            ))}
+              <div className="chi-siamo__badge-work">Work.</div>
+              <div className="chi-siamo__badge-cert">Certified</div>
+              <div className="chi-siamo__badge-period">NOV 2024-NOV 2025</div>
+            </div>
           </div>
         </div>
       </div>

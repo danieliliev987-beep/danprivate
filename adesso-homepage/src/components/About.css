@@ -1,114 +1,157 @@
-.about__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+.chi-siamo {
+  background: #fff;
 }
 
-.about__desc {
-  font-size: 16px;
-  color: #6b7280;
-  line-height: 1.75;
-  margin-bottom: 20px;
+.chi-siamo__inner {
+  display: flex;
+  min-height: 400px;
 }
 
-.about__offices {
+/* Left dark panel */
+.chi-siamo__left {
+  background: #0d1b2e;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 48px 40px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 32px 0;
-  padding: 24px;
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  gap: 24px;
 }
 
-.about__office {
+.chi-siamo__circle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #1a3a6b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chi-siamo__eyebrow {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.chi-siamo__heading {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.chi-siamo__desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+/* Right image */
+.chi-siamo__right {
+  flex: 1;
+  background: #1a3a6b;
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.chi-siamo__image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3a6b 0%, #2a5a9b 50%, #0d2045 100%);
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.about__office-dot {
-  width: 10px;
-  height: 10px;
-  background: #e2001a;
-  border-radius: 50%;
-  flex-shrink: 0;
+  justify-content: center;
+  min-height: 400px;
   position: relative;
 }
 
-.about__office-dot::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border: 2px solid rgba(226, 0, 26, 0.3);
-  border-radius: 50%;
-}
-
-.about__office-city {
-  font-size: 15px;
-  font-weight: 700;
-  color: #1a1a2e;
-}
-
-.about__office-addr {
-  font-size: 13px;
-  color: #9ca3af;
-}
-
-.about__actions {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-/* Values */
-.about__values {
+.chi-siamo__image-placeholder {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  letter-spacing: 0.05em;
 }
 
-.value-card {
+/* Great Place to Work badge */
+.chi-siamo__badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #e2001a;
+  color: #fff;
+  padding: 14px 16px;
+  text-align: center;
+  width: 100px;
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.chi-siamo__badge-top {
   display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  padding: 22px;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  margin-bottom: 2px;
 }
 
-.value-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  border-color: rgba(226, 0, 26, 0.2);
+.chi-siamo__badge-great {
+  font-size: 13px;
+  font-weight: 400;
 }
 
-.value-card__icon {
-  font-size: 24px;
-  line-height: 1;
-  flex-shrink: 0;
-  margin-top: 2px;
+.chi-siamo__badge-place {
+  font-size: 13px;
+  font-weight: 400;
 }
 
-.value-card__title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #1a1a2e;
-  margin-bottom: 5px;
+.chi-siamo__badge-to {
+  font-size: 11px;
+  font-weight: 300;
 }
 
-.value-card__desc {
-  font-size: 14px;
-  color: #6b7280;
-  line-height: 1.6;
+.chi-siamo__badge-work {
+  font-size: 18px;
+  font-weight: 800;
+  font-style: italic;
+  margin-bottom: 4px;
 }
 
-@media (max-width: 900px) {
-  .about__grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
+.chi-siamo__badge-cert {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.chi-siamo__badge-period {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+  .chi-siamo__inner {
+    flex-direction: column;
+  }
+
+  .chi-siamo__left {
+    width: 100%;
+    padding: 32px 24px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .chi-siamo__right {
+    min-height: 280px;
   }
 }
